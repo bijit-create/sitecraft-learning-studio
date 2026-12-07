@@ -35,6 +35,7 @@
     }
   ];
   const themes = ["Lilac", "Mint", "Peach"];
+  const themeName = {Lilac:"Simple", Mint:"Vision", Peach:"Impression"};
   const page = name => ({name, heading: name, body: "", image: "", video: "", map: "", social: ""});
   const fresh = () => ({
     siteName: "Clubhouse", pages: [page("Home")], footer: "", theme: "Lilac",
@@ -172,7 +173,7 @@
     } else if (tool === "pages") {
       inner = `<p class="lab-hint">Choose a page to edit.</p><div class="lab-list">${d.pages.map((pg,i) => btn(pg.name,"page",String(i),i === ui.page ? "lab-current" : "")).join("")}${btn("+ New page","tool","addPage")}</div>`;
     } else if (tool === "themes") {
-      inner = `<p class="lab-hint">Change colours across the site.</p><div class="lab-list">${themes.map(t => btn(t,"theme",t,`lab-swatch lab-swatch-${t.toLowerCase()} ${d.theme === t ? "lab-current" : ""}`,`aria-pressed="${t === d.theme}"`)).join("")}</div>`;
+      inner = `<p class="lab-hint">Change colours across the site.</p><div class="lab-list">${themes.map(t => btn(themeName[t],"theme",t,`lab-swatch lab-swatch-${t.toLowerCase()} ${d.theme === t ? "lab-current" : ""}`,`aria-pressed="${t === d.theme}"`)).join("")}</div>`;
     } else if (editFields[tool]) {
       const [label,hint] = editFields[tool];
       const val = tool === "addPage" ? "" : (tool === "footer" || tool === "siteName") ? d[tool] : p[tool];
@@ -181,30 +182,30 @@
       const [label, options] = assets[tool];
       inner = `<p class="lab-label">${label}</p><p class="lab-hint">Choose a practice item for ${esc(p.name)}.</p><div class="lab-list">${options.map(a => btn(a,"asset",a,p[tool] === a ? "lab-current" : "")).join("")}</div>`;
     } else if (tool === "more") {
-      inner = `<p class="lab-label">More options</p><div class="lab-list">${btn("Site name","tool","siteName")}${btn("Settings","tool","settings")}${btn("Share","tool","share")}${btn("Published link","tool","link")}</div>`;
+      inner = `<p class="lab-label">More options</p><div class="lab-list">${btn("Site name","tool","siteName")}${btn("Share","tool","share")}${btn("Published link","tool","link")}</div>`;
     } else if (tool === "settings" || tool === "share") {
       inner = `<p class="lab-label">${tool === "settings" ? "Site settings" : "Share with viewers"}</p><p class="lab-hint">Choose who could see this practice site. No invitations are sent.</p><div class="lab-list">${["Class", "School"].map(a => btn(a,"audience",a,d.audience === a ? "lab-current" : "",`aria-pressed="${a === d.audience}"`)).join("")}</div>`;
     } else if (tool === "link") {
-      inner = `<p class="lab-label">Published link</p><p class="lab-hint">${d.publication ? "Your imaginary visitor address:" : "Publish your practice site to get its visitor address."}</p>${d.publication ? `<code class="lab-address">practice.site/${esc(d.publication.address)}</code>${btn("View published site","visit")}` : ""}`;
+      inner = `<p class="lab-label">Published link</p><p class="lab-hint">${d.publication ? "Your imaginary visitor address:" : "Publish your practice site to get its visitor address."}</p>${d.publication ? `<code class="lab-address">sites.google.com/view/${esc(d.publication.address)}</code>${btn("View published site","visit")}` : ""}`;
     }
     return `<aside class="lab-inspector" aria-label="Site editor tools"><div class="lab-tabs">${tabs.map(t => btn(t[0].toUpperCase()+t.slice(1),"tool",t,active === t ? "lab-tab-current" : "",`aria-pressed="${active === t}"`)).join("")}</div><div class="lab-inspector-body">${inner}</div></aside>`;
   }
   function editor() {
     const d = draft();
-    return `<div class="lab-toolbar"><span class="lab-editor-name">Practice editor</span><div>${btn("Undo","undo","","",history.length ? "" : "disabled")}${btn("Redo","redo","","",future.length ? "" : "disabled")}${btn("More","tool","more")}${btn("Preview","preview")}${btn("Publish","publish","","lab-main")}</div></div>
+    return `<div class="lab-toolbar"><span class="lab-editor-name">Practice editor</span><div>${btn("Undo","undo","","",history.length ? "" : "disabled")}${btn("Redo","redo","","",future.length ? "" : "disabled")}${btn("Site name","tool","siteName")}${btn("Link","tool","link")}${btn("Share","tool","share")}${btn("Preview","preview")}${btn("Publish","publish","","lab-main")}</div></div>
       <div class="lab-workspace"><div class="lab-canvas">${surface(d,ui.page,true)}</div>${inspector()}</div>`;
   }
   function preview() {
     const live = ui.mode === "live";
     const d = live ? draft().publication.site : draft();
     return `<div class="lab-toolbar"><span class="lab-editor-name">${live ? "Published practice site" : "Preview"}</span><div>${live ? "" : ["laptop","tablet","phone"].map(v => btn(v[0].toUpperCase()+v.slice(1),"device",v,ui.device === v ? "lab-current" : "",`aria-pressed="${ui.device === v}"`)).join("")}${btn(live ? "Return to editor" : "Close preview","edit")}</div></div>
-      ${live ? `<p class="lab-address-bar">practice.site/${esc(draft().publication.address)}</p>` : ""}<div class="lab-preview-wrap"><div class="lab-preview-frame lab-frame-${live ? "laptop" : ui.device}">${surface(d,ui.page,false)}</div></div>`;
+      ${live ? `<p class="lab-address-bar">sites.google.com/view/${esc(draft().publication.address)}</p>` : ""}<div class="lab-preview-wrap"><div class="lab-preview-frame lab-frame-${live ? "laptop" : ui.device}">${surface(d,ui.page,false)}</div></div>`;
   }
   function publishBox() {
     const d = draft();
     return `<div class="lab-toolbar"><span class="lab-editor-name">Publish your practice site</span>${btn("Back to editor","edit")}</div><form class="lab-publish-form lab-form" data-lab-form="publish">
       <p>Visitors in this simulator will see a copy of your current draft.</p>${field("Web address ending","address",d.address,"Use lowercase letters, numbers and single hyphens, such as art-show-27.")}
-      <p class="lab-hint">Practice audience: ${esc(d.audience)}</p><div><button type="submit" class="lab-button lab-main">Confirm publish</button></div></form>`;
+      <p class="lab-hint">Practice audience: ${esc(d.audience)}</p><div><button type="submit" class="lab-button lab-main">Publish</button></div></form>`;
   }
   function paint() {
     if (!root) return;

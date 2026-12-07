@@ -147,8 +147,8 @@
         title: "Find the visitor link",
         body: "In the editor, the small menu beside Publish contains a link to the published site.",
         action: "Open the menu beside Publish.",
-        hint: "Look for Publish options.",
-        controls: [{label: "Preview", value: "preview"}, {label: "Pages", value: "pages"}, {label: "Publish options", value: "options"}],
+        hint: "Look for the down arrow beside Publish.",
+        controls: [{label: "Preview", value: "preview"}, {label: "Pages", value: "pages"}, {label: "Down arrow beside Publish", value: "options"}],
         correct: "options",
         result: "The menu now offers a way to open the published version."
       },
@@ -168,7 +168,7 @@
       {q: "You have finished editing a new site. Which action first opens the box for its web address?", options: ["Open Preview", "Choose Publish in the editor", "Choose Add page"], answer: 1, why: "Publish opens the box where you choose an address for a new site."},
       {q: "The web address art-show is already taken. How can you continue?", options: ["Keep the taken address and close the box", "Rename the Contact Us page", "Choose a different available web address"], answer: 2, why: "Each published site needs an available address so visitors reach the intended site."},
       {q: "The address is ready in the publishing box. Which action releases the site to its allowed viewers?", options: ["Select Publish in the box", "Close the box", "Switch the preview to Laptop"], answer: 0, why: "The Publish button in the box confirms publication at the chosen address."},
-      {q: "You are back in the editor after publishing. How can you check the version a visitor sees?", options: ["Open Themes and select a colour", "Open Publish options and select View published site", "Choose Insert and select Text box"], answer: 1, why: "View published site opens the published version in a new tab."},
+      {q: "You are back in the editor after publishing. How can you check the version a visitor sees?", options: ["Open Themes and select a colour", "Open the down arrow beside Publish and select View published site", "Choose Insert and select Text box"], answer: 1, why: "View published site opens the published version in a new tab."},
       {q: "A classmate has permission to visit your published site. Which information helps them find it?", options: ["The name of the theme", "The width of your preview", "The published web address"], answer: 2, why: "The web address takes an allowed visitor to the published site."}
     ]
   }

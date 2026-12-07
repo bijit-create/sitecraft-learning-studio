@@ -76,7 +76,7 @@
     if (step.scene === 'map') return 'Select a map';
     if (step.scene === 'preview') return 'Device preview';
     if (step.scene === 'live') return 'Navigation';
-    if (step.scene === 'publish') return index === 4 ? 'Publish options' : 'Publish to the web';
+    if (step.scene === 'publish') return index === 4 ? 'Down arrow beside Publish' : 'Publish to the web';
     if (id === 3) return ['Start a new site', 'Site name', 'Header title', 'Insert', 'Body text box', 'Header image', 'Practice files'][index] || 'Insert';
     if (id === 4) return ['Editor panel', 'Insert', 'Practice files', 'Insert', 'Video search', 'Search results', 'Selected video', 'Editor panel'][index] || 'Insert';
     if (id === 5) return step.input ? 'Body text box' : 'Editor panel';

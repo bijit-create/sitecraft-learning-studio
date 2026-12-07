@@ -11,7 +11,8 @@
       'A website can bring several web pages together at one address. Home is usually the starting page.',
       'Google Sites is a free tool for building a website without writing code. A class project, a personal project or a business can each have a site.',
       'Navigation links take visitors from page to page. Viewers can read the site. Editors can change it.',
-      'A site can rearrange its layout to fit a phone or a laptop while keeping the same content.'
+      'A site can rearrange its layout to fit a phone or a laptop while keeping the same content.',
+      'While you are still working on a site, Google Sites keeps your work safe: it saves your changes as you go, and visitors see nothing until you publish.'
     ],
     steps: [
       {
@@ -204,7 +205,7 @@
         action: 'Use the header’s Image menu to pick a file from the practice device.',
         hint: 'Upload opens the device’s file picker.',
         controls: [
-          { label: 'Upload', value: 'upload' }, { label: 'Select from gallery', value: 'gallery' }
+          { label: 'Upload', value: 'upload' }, { label: 'Select image', value: 'gallery' }
         ], correct: 'upload', result: 'The practice file picker opened.'
       },
       {
