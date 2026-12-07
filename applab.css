@@ -1,0 +1,63 @@
+/* Course tabs on the Build lab and Field guide pages */
+.course-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:4px;border:1px solid var(--line,#e2dcea);border-radius:12px;background:#fff;width:fit-content;max-width:100%}
+.course-tabs a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;font-weight:700;font-size:.92rem;color:#4d3e69;text-decoration:none;min-height:40px}
+.course-tabs a:hover{background:#f3eefb}
+.course-tabs a[aria-current=page]{background:#ede8fa;color:#45238c;box-shadow:inset 0 0 0 1px #8c70bb}
+.course-tabs .i{width:18px;height:18px}
+
+/* Build lab, App Inventor part */
+.al-shell .al-window{margin-top:4px}
+.al-window button{margin:0;padding:5px 10px;min-height:36px;font-size:.84rem;font-weight:650;gap:5px;color:#302b46;background:#fff;border:1px solid #b9add0;border-radius:7px}
+.al-window button:hover{background:#f6f2fd}
+.al-window button:disabled{opacity:.45}
+.al-window .ai-menu-item.open,.al-window .al-on{background:#eee7fa;border-color:#8c70bb;color:#46218c}
+.al-window .ai-tab{min-height:34px;padding:4px 10px}
+.al-window .ai-tab.on{background:#97c93d;border-color:#7ea92f;color:#1f3308}
+.al-window .ai-group{justify-content:flex-start}
+.al-window .ai-tree-item.sel{background:#e8f3d6;border-color:#7ea92f}
+.al-window .ai-tree-item.child{margin-left:14px}
+.al-tip{margin:0;font-size:.76rem;color:#6b6379}
+.al-form{display:grid;gap:6px}
+.al-form input,.al-phone-in{width:100%;min-width:0;min-height:36px;padding:6px 8px;border:1px solid #9e92af;border-radius:6px;background:#fff;font-size:.9rem;color:#302b46}
+.al-window .al-ok{background:#97c93d;border-color:#7ea92f;color:#1f3308;justify-self:start}
+.al-window .ai-b{max-width:100%}
+.al-window button.al-make{color:#fff;border:2px solid transparent;gap:4px;display:inline-block}
+.al-window button.al-make.ai-text{background:#b32d5e}.al-window button.al-make.ai-set{background:#2f6f43}.al-window button.al-make.ai-get{background:#4b9467}.al-window button.al-make.ai-call{background:#7c5385}.al-window button.al-make.ai-event{background:#c88330}
+.al-window button.al-head{gap:0;display:inline-block;background:transparent;color:#fff;border:1px dashed #ffffffc0;min-height:32px;padding:3px 6px;font-weight:600;text-align:left;justify-content:flex-start}
+.al-window button.al-head:hover{background:#ffffff26}
+.al-window button.al-head b{font-weight:800}
+.al-window button.al-chosen{border:2px solid #fff;box-shadow:0 0 0 2px #2e2263}
+.al-str{gap:2px;padding:3px 5px}
+.al-window button.al-grip{min-height:30px;min-width:30px;padding:0 6px;background:transparent;color:#fff;border:1px dashed #ffffffa0;font-size:1rem}
+.al-text-in{min-width:2.2em;max-width:100%;min-height:28px;padding:2px 4px;border:1px solid #ffffffb0;border-radius:4px;background:#fff;color:#302b46;font:600 .82rem/1.2 "DM Sans",system-ui,sans-serif;white-space:pre}
+.al-window button.al-gear{min-height:30px;min-width:30px;padding:2px 5px;background:#3d77d6;border-color:#2e5fb0}
+.al-window button.al-put{border:2px dashed #6c4fc4;background:#fff;color:#46218c;font-weight:700;min-height:32px}
+.al-hand{gap:6px}
+.al-actions{display:grid;gap:5px;padding:6px;border:1px solid #d9d4e6;border-radius:8px;background:#faf8fd}
+.al-actions small{font-size:.76rem;font-weight:700;color:#625970;overflow-wrap:anywhere}
+.al-top-block{margin:0 0 8px}
+.al-window .ai-canvas{overflow-x:visible}
+.al-window button.al-phone-btn{align-self:start;min-height:34px;background:#e9e6ef;border:1px solid #c5bfd0;border-radius:4px;padding:4px 12px;font-size:.84rem}
+.al-phone-in{border:0;border-bottom:2px solid #8f7fc0;border-radius:0}
+.al-phone-note{margin:0;font-size:.8rem;font-weight:700;color:#6b4518;background:#fff5e9;border:1px solid #e3c08f;border-radius:8px;padding:6px 9px}
+.al-pic{display:block;width:100%;max-width:160px;height:auto;border-radius:6px}
+.al-check{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.al-checklist .al-note{display:block;margin-top:3px;font-size:.88rem;color:#5b3d17;background:#fffaf2;border-left:3px solid #d99a24;padding:4px 8px;border-radius:4px;overflow-wrap:anywhere}
+
+/* Field guide, App Inventor part */
+.ag-model .ai-window{border:0;border-radius:0}
+.ag-page .ag-sel{margin:0;font:inherit;font-size:.82rem;font-weight:700;min-height:34px;padding:4px 10px;border-radius:7px;border:1px solid #9a80d4;background:#f6f2fd;color:#46218c;justify-content:flex-start;text-align:left;line-height:1.2}
+.ag-page .ag-sel[aria-pressed=true]{background:#ede0ff;box-shadow:0 0 0 2px #6e48b0}
+.ag-page .ag-head{justify-self:start;text-transform:uppercase;letter-spacing:.04em;font-size:.76rem}
+.ag-page .ag-inblock{background:transparent;color:#fff;border:1px dashed #ffffffa0}
+.ag-page .ag-inblock b{font-weight:800}
+.ag-page .ag-inblock[aria-pressed=true]{background:#ffffff33;box-shadow:0 0 0 2px #fff}
+.ag-page .ag-gear{background:#3d77d6;border-color:#2e5fb0;min-width:32px;justify-content:center}
+.ag-page .ag-nonvisible{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#faf8fd;color:#302b46;border-color:#d9d4e6}
+.ag-page .ag-nonvisible small{color:#625970}
+.ag-page .ag-connect{margin-left:4px}
+.ag-model .ai-top .ai-tabs{margin-left:auto}
+.ag-page .ag-tab{margin:0;font:inherit;font-size:.82rem;font-weight:700;min-height:34px;padding:4px 10px;border-radius:6px;border:1px solid #d9d4e6;background:#fff;color:#302b46}
+.ag-page .ag-tab.on{background:#97c93d;border-color:#7ea92f;color:#1f3308}
+.al-warns{display:grid;gap:3px;margin:0 0 4px}
+.al-warn{display:block;font-size:.76rem;font-weight:700;color:#6b4518;background:#fff5e9;border:1px solid #e3c08f;border-radius:6px;padding:3px 7px;overflow-wrap:anywhere}

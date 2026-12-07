@@ -4,11 +4,13 @@
   const courses = [
     {id:'sites', name:'Google Sites', tag:'Google Sites course', icon:'layout', lessons:(window.lessons || []).sort((a,b) => a.id-b.id),
       key:'sitecraft-learning-v1', home:'#home', lessonRoute:'lesson', reviewRoute:'review', sim:() => window.studioSim, lab:true,
+      tab:'Google Sites', labApi:() => window.studioLab, guideApi:() => window.studioGuide,
       heroTitle:'Build your first<br>school website.', heroText:'Learn one tool at a time, then try it out in your own practice site.',
       heroArt:'<div class="hero-art" role="img" aria-label="A purple desktop computer showing an illustrated school website"></div>',
       reviewNew:'Try five questions on website basics. You can come back after your first lesson.', reviewDone:'You practiced recalling tools and choosing what to do in a new situation.'},
     {id:'apps', name:'Apps and App Inventor', tag:'Apps and App Inventor course', icon:'phone', lessons:(window.appLessons || []).sort((a,b) => a.id-b.id),
       key:'sitecraft-apps-v1', home:'#apps', lessonRoute:'app', reviewRoute:'app-review', sim:() => window.appSim, lab:false,
+      tab:'App Inventor', labApi:() => window.appLab, guideApi:() => window.appGuide,
       heroTitle:'Make your first<br>talking app.', heroText:'Learn what apps are, then build a HelloWorld app in a practice App Inventor.',
       heroArt:'<div class="hero-art hero-art-apps" role="img" aria-label="A phone showing a Welcome button and a message"><div class="apps-art-phone"><i></i><b>Welcome</b><span>Hello Asha, How are you!!</span><em></em></div><div class="apps-art-blocks"><i></i><i></i><i></i></div></div>',
       reviewNew:'Try five questions about apps. You can come back after your first lesson.', reviewDone:'You practiced recalling what apps are and how App Inventor works.'}
@@ -51,7 +53,8 @@
   const doneIn=course=>course.lessons.filter(l=>course.state.courses[l.id]?.completed).length;
   function save(){try{localStorage.setItem(C.key,JSON.stringify(state))}catch{storageOK=false}}
   const totalDone=()=>lessons.filter(l=>state.courses[l.id]?.completed).length;
-  const labDone=()=>window.studioLab?.completedCount?.() || 0;
+  const labDone=()=>C.labApi()?.completedCount?.() || 0;
+  const labTotal=()=>C.labApi()?.total || 3;
   function nextLesson(){const recent=byId(state.last);return recent&&state.courses[recent.id]&&!state.courses[recent.id].completed?recent:lessons.find(l=>!state.courses[l.id]?.completed)}
   function blankCourse(){return {phase:'intro',index:0,resolved:false,wrong:[],value:'',hint:false,demo:false,demoPlayed:false,completed:false}}
   function getCourse(lesson){return state.courses[lesson.id]||blankCourse()}
@@ -64,7 +67,7 @@
     root.innerHTML=`${courseSwitch()}<section class="hero"><div class="hero-copy"><span class="course-tag">${icon(C.icon)} ${esc(C.tag)}</span><h1>${C.heroTitle}</h1><p>${esc(C.heroText)}</p><div class="hero-action"><a class="primary" href="${link}">${icon('play')}${next?(started?'Continue lesson':'Start learning'):C.lab?'Open build lab':'Practice again'}</a><span class="hero-meta">${icon('book')} ${n} lessons</span></div></div>${C.heroArt}</section>
     <div class="home-lower"><section aria-labelledby="path-heading"><div class="section-head"><h2 id="path-heading">Your learning path</h2><span class="section-count">${n} lessons</span></div><div class="cards">${lessons.map(l=>{
       const c=state.courses[l.id];return `<a class="lesson-card" href="${lessonHash(l.id)}">${tile(l)}<div><span class="micro">Lesson ${String(l.id).padStart(2,'0')}${c?.completed?' · Complete':c&&c.phase!=='intro'?' · In progress':''}</span><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p></div><span class="card-go ${c?.completed?'done':''}">${icon(c?.completed?'check':'right')}</span></a>`}).join('')}</div></section>
-    <aside class="rail"><section class="rail-card progress-card"><div class="progress-top"><h2>Studio progress</h2><span class="icon-ball">${icon('chart')}</span></div><div class="progress-item"><div class="progress-top"><span>Lessons completed</span><strong>${done} / ${n}</strong></div><div class="track"><i style="width:${done/n*100}%"></i></div></div>${C.lab?`<div class="statline"><span>Build challenges</span><strong>${labDone()} / 3</strong></div>`:''}</section>
+    <aside class="rail"><section class="rail-card progress-card"><div class="progress-top"><h2>Studio progress</h2><span class="icon-ball">${icon('chart')}</span></div><div class="progress-item"><div class="progress-top"><span>Lessons completed</span><strong>${done} / ${n}</strong></div><div class="track"><i style="width:${done/n*100}%"></i></div></div><div class="statline"><span>Build challenges</span><strong>${labDone()} / ${labTotal()}</strong></div></section>
     <section class="rail-card review-card"><span class="micro">${icon('bolt')} Practice corner</span><h2>Quick review</h2><p>${done||Object.keys(state.records).length?'Revisit five questions from the lessons you’ve practiced.':esc(C.reviewNew)}</p><a class="outline-button" href="#${C.reviewRoute}">Start review</a></section></aside></div>`;
   }
   function showIntro(l,c){
@@ -117,17 +120,21 @@
     const parts=courses.map(course=>{
       use(course);
       const rec=Object.values(state.records), attempts=rec.reduce((a,r)=>a+r.attempts,0), first=rec.reduce((a,r)=>a+r.correct,0);
-      return `<section class="progress-course"><h2>${esc(course.name)}</h2><div class="summary-stats"><div><strong>${totalDone()} / ${lessons.length}</strong><span>Lessons completed</span></div><div><strong>${first} / ${attempts}</strong><span>Questions right on the first try</span></div>${course.lab?`<div><strong>${labDone()} / 3</strong><span>Build challenges completed</span></div>`:''}</div><div class="progress-list">${lessons.map(l=>{const c=state.courses[l.id];const label=c?.completed?'Complete':c?.phase==='quiz'?'Skill check':c?.phase==='work'?`Step ${c.index+1} of ${l.steps.length}`:'Ready to start';return `<a class="progress-row" href="${lessonHash(l.id)}"><b>${l.id}. ${esc(l.title)}</b><span>${label}</span></a>`}).join('')}</div></section>`;
+      return `<section class="progress-course"><h2>${esc(course.name)}</h2><div class="summary-stats"><div><strong>${totalDone()} / ${lessons.length}</strong><span>Lessons completed</span></div><div><strong>${first} / ${attempts}</strong><span>Questions right on the first try</span></div><div><strong>${labDone()} / ${labTotal()}</strong><span>Build challenges completed</span></div></div><div class="progress-list">${lessons.map(l=>{const c=state.courses[l.id];const label=c?.completed?'Complete':c?.phase==='quiz'?'Skill check':c?.phase==='work'?`Step ${c.index+1} of ${l.steps.length}`:'Ready to start';return `<a class="progress-row" href="${lessonHash(l.id)}"><b>${l.id}. ${esc(l.title)}</b><span>${label}</span></a>`}).join('')}</div></section>`;
     }).join('');
     use(back);
     root.innerHTML=`${miniBack()}<div class="section-tag">Your studio</div><h1 class="page-title">My progress</h1><p class="lead">Your lessons, skill checks and build challenges are saved in this browser.</p>${parts}`;
   }
+  const LAST_KEY='sitecraft-last-course-v1';
   let sessionCourse='sites';
+  try{const last=localStorage.getItem(LAST_KEY);if(courses.some(c=>c.id===last))sessionCourse=last}catch{}
+  function setSession(id){if(sessionCourse===id)return;sessionCourse=id;try{localStorage.setItem(LAST_KEY,id)}catch{}}
   function current(){
     let [screen='home',id]=location.hash.slice(1).split('/');screen=screen||'home';
     const course=courses.find(c=>c.lessonRoute===screen||c.reviewRoute===screen||c.home==='#'+screen)||courses.find(c=>c.id===sessionCourse)||courses[0];
     if(course.home==='#'+screen)screen='home';else if(course.reviewRoute===screen)screen='review';else if(course.lessonRoute===screen)screen='lesson';
-    if(screen==='home'||screen==='review'||screen==='lesson')sessionCourse=course.id;
+    if(screen==='home'||screen==='review'||screen==='lesson')setSession(course.id);
+    if(screen==='lab'||screen==='guide'){const tab=courses.find(c=>c.id===id)||courses.find(c=>c.id===sessionCourse)||courses[0];setSession(tab.id);use(tab);return {screen,lesson:null}}
     use(course);
     return {screen,lesson:screen==='lesson'?byId(id):null};
   }
@@ -137,7 +144,7 @@
     document.querySelectorAll('[data-nav]').forEach(el=>{if(el.dataset.nav===(screen==='lesson'?'home':screen))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
     if(lesson){const c=getCourse(lesson);if(c.phase==='intro')showIntro(lesson,c);else if(c.phase==='work')showWork(lesson,c);else if(c.phase==='quiz')questionScreen(c.round,lesson);else summary(lesson,c)}
     else if(screen==='review'){if(!state.review){reviewRound();save()}if(state.review.finished)summary(null,null);else questionScreen(state.review,null)}
-    else if(screen==='lab'||screen==='guide'){use(courses[0]);root.innerHTML=`${miniBack()}<p class="course-note">${icon('layout')} For the Google Sites course</p><div id="activity"></div>`;(screen==='lab'?window.studioLab:window.studioGuide).render(document.getElementById('activity'))}
+    else if(screen==='lab'||screen==='guide'){root.innerHTML=`${miniBack()}<nav class="course-tabs" aria-label="Choose a course">${courses.map(course=>`<a href="#${screen}/${course.id}" ${course===C?'aria-current="page"':''}>${icon(course.icon)}${esc(course.tab)}</a>`).join('')}</nav><div id="activity"></div>`;(screen==='lab'?C.labApi():C.guideApi()).render(document.getElementById('activity'))}
     else if(screen==='progress')progress();else home();
     document.title=`${lesson?lesson.title:({lab:'Build lab',guide:'Field guide',progress:'My progress',review:'Quick review'}[screen]||C.name)} · Sitecraft`;
     if(!storageOK)root.insertAdjacentHTML('afterbegin','<p class="storage-warning">Browser storage is unavailable. Keep this tab open to keep your place.</p>');
