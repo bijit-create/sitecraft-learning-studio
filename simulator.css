@@ -1,0 +1,129 @@
+.sim-window {
+  --sim-ink: #302b46;
+  --sim-line: #d9d4e6;
+  --sim-accent: #6550b4;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #cfc8dc;
+  border-radius: 14px;
+  color: var(--sim-ink);
+  background: #f3f0f8;
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.4;
+}
+.sim-window *, .sim-window *::before, .sim-window *::after { box-sizing: border-box; }
+.sim-chrome { min-height: 34px; padding: 6px 12px; display: flex; gap: 13px; align-items: center; background: #e8e4ef; border-bottom: 1px solid var(--sim-line); }
+.sim-dots { display: inline-flex; gap: 4px; }
+.sim-dots i { width: 7px; height: 7px; border-radius: 50%; background: #aa9fb9; }
+.sim-dots i:nth-child(2) { background: #beb3ca; }
+.sim-dots i:nth-child(3) { background: #cec4d8; }
+.sim-url { padding: 2px 12px; border-radius: 6px; font-size: .78rem; font-weight: 550; color: #514a60; background: #faf9fc; overflow-wrap: anywhere; }
+.sim-toolbar { display: flex; gap: 8px; padding: 7px 12px; min-height: 36px; align-items: center; background: white; border-bottom: 1px solid var(--sim-line); font-size: .83rem; }
+.sim-toolbar b { font-weight: 700; }
+.sim-toolbar-trail { margin-left: auto; font-size: .78rem; color: #625970; }
+.sim-sites-icon { width: 14px; height: 17px; background: linear-gradient(#8e76ce 0 24%, #6651ae 24%); border-radius: 2px; position: relative; }
+.sim-sites-icon::after { content: ''; position: absolute; width: 8px; height: 5px; background: #dfd6ff; bottom: 3px; left: 3px; }
+.sim-app-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(180px, .9fr); align-items: stretch; }
+.sim-panel { background: #fff; padding: 14px; border-left: 1px solid var(--sim-line); min-width: 0; }
+.sim-panel-title { font-size: .84rem; font-weight: 750; margin: 0 0 12px; letter-spacing: .01em; }
+.sim-controls { display: grid; gap: 7px; min-width: 0; }
+.sim-controls > :first-child { margin-top: 0; }
+.sim-controls > :last-child { margin-bottom: 0; }
+.sim-controls :where(button,input) { font: inherit; font-size: .89rem; }
+.sim-controls button { min-height: 40px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.sim-controls form { display: grid; gap: 7px; }
+.sim-controls input { width: 100%; min-width: 0; min-height: 40px; padding: 8px; border: 1px solid #b7accb; border-radius: 6px; background: #fff; color: var(--sim-ink); }
+.sim-controls button:focus-visible, .sim-controls input:focus-visible, .sim-nav-link:focus-visible { outline: 3px solid #8569cf; outline-offset: 2px; }
+.sim-summary { margin: 0 0 10px; border: 1px solid var(--sim-line); background: #f8f6fb; border-radius: 6px; padding: 7px; font-size: .8rem; overflow-wrap: anywhere; }
+.sim-sheet-wrap { display: grid; align-content: start; padding: 14px; min-width: 0; background-color: #f2eff7; background-image: radial-gradient(#d8d2e3 .8px, transparent .8px); background-size: 11px 11px; }
+.sim-sheet { width: 100%; min-width: 0; margin: 0 auto; border: 1px solid #c9c4d1; box-shadow: 0 3px 8px #382f4810; border-radius: 5px; background: white; overflow: hidden; }
+.sim-device-tablet { max-width: min(84%, 315px); }
+.sim-device-phone { max-width: min(58%, 170px); border: 3px solid #454052; border-radius: 15px; }
+.sim-device-phone .sim-sitebar { align-items: flex-start; flex-direction: column; }
+.sim-device-phone .sim-nav { justify-content: flex-start; gap: 2px 5px; }
+.sim-device-phone .sim-banner { min-height: 120px; }
+.sim-device-phone .sim-banner-title { max-width: 100%; font-size: 1rem; padding: 6px; }
+.sim-device-phone .sim-art { opacity: .55; }
+.sim-sitebar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 8px 10px; }
+.sim-sitebar strong { font-size: .82rem; overflow-wrap: anywhere; }
+.sim-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px 7px; }
+.sim-nav .sim-nav-link { border: 0; background: transparent; font: inherit; font-size: .72rem; line-height: 1.25; padding: 3px 0; color: #575164; }
+.sim-nav .sim-nav-link[aria-current="page"] { color: #4a397b; font-weight: 700; box-shadow: inset 0 -1.5px #8e77bf; }
+.sim-nav button.sim-nav-link { cursor: pointer; }
+.sim-banner { min-height: 102px; display: grid; align-items: end; position: relative; isolation: isolate; overflow: hidden; background: #d1eee6; }
+.sim-banner-title { display: inline; justify-self: start; position: relative; margin: 8px; padding: 4px 7px; max-width: 85%; background: #fffdf3ec; color: #2e4b43; border-radius: 3px; font-family: Georgia, serif; font-size: clamp(1rem, 4.2cqw, 1.55rem); font-weight: 700; line-height: 1.12; overflow-wrap: anywhere; }
+.sim-banner-blank { background: repeating-linear-gradient(135deg,#eeeaf5 0px,#eeeaf5 14px,#f6f3f9 14px,#f6f3f9 27px); }
+.sim-banner-blank .sim-banner-title { color: #524966; background: #ffffffed; }
+.sim-impression .sim-sitebar { background: #eee3fc; color: #4c376e; }
+.sim-impression .sim-banner-title { font-family: "Bricolage Grotesque",system-ui,sans-serif; color: #4b2d75; background: #f4edffed; }
+.sim-page-content { padding: 10px 12px; display: grid; gap: 8px; overflow-wrap: anywhere; }
+.sim-page-content p { font-size: .86rem; line-height: 1.5; margin: 0; color: #44404d; }
+.sim-empty-content, .sim-footer-empty { border: 1px dashed #c9bfd5; padding: 7px 10px; font-size: .76rem; color: #6e6578; }
+.sim-page-footer { padding: 7px 12px; font-size: .8rem; overflow-wrap: anywhere; background: #f2eef7; border-top: 1px solid var(--sim-line); color: #514765; }
+.sim-art { position: absolute; inset: 0; overflow: hidden; z-index: -1; background: linear-gradient(#c9eae1,#e3f4e9); }
+.sim-art i, .sim-art .sim-school { display: block; position: absolute; }
+.sim-sun { width: 19px; height: 19px; right: 14%; top: 10%; background: #ffcb82; border-radius: 50%; }
+.sim-cloud { width: 27px; height: 8px; left: 12%; top: 19%; border-radius: 10px; background: #fffaf1; box-shadow: 6px -3px 0 -1px #fffaf1,112px 6px #fffaf1; }
+.sim-hill { width: 94%; height: 80%; bottom: -39%; left: -8%; transform: rotate(5deg); background: #9bcdb4; border-radius: 45% 75% 0 0; }
+.sim-hill-front { background: #71ab95; bottom: -46%; left: 32%; transform: rotate(-7deg); }
+.sim-tree { left: 8%; bottom: 22%; border-radius: 52% 45% 48% 48%; width: 17px; height: 26px; background: #63a88d; box-shadow: inset 4px 0 #83bda1; }
+.sim-tree::after { content:''; width: 2px; height: 12px; background: #627962; position: absolute; left: 50%; bottom: -7px; }
+.sim-tree-small { left: auto; right: 4%; transform: scale(.74); bottom: 28%; }
+.sim-school { right: 12%; bottom: 23%; width: 80px; height: 39px; }
+.sim-wing { width: 100%; height: 22px; bottom: 0; background: repeating-linear-gradient(90deg,#df9a74 0 5px,#537c7e 5px 9px,#df9a74 9px 14px) center top 7px / 100% 6px no-repeat,#e6ad80; border-top: 4px solid #b56c5e; }
+.sim-tower { width: 29px; height: 27px; bottom: 0; left: 25px; background: #eeb186; }
+.sim-tower::before { content: ''; position: absolute; top: -12px; left: -5px; border-left: 20px solid transparent; border-right: 20px solid transparent; border-bottom: 13px solid #ae6255; }
+.sim-clock { width: 7px; height: 7px; top: 11px; left: 37px; border: 1px solid #805957; background: #fff5ce; border-radius: 50%; }
+.sim-door { width: 9px; height: 10px; bottom: 0; left: 35px; border-radius: 4px 4px 0 0; background: #637674; }
+.sim-media-strip { display: grid; grid-template-columns: 75px 1fr; gap: 9px; align-items: center; border: 1px solid #e2dce5; border-radius: 5px; overflow: hidden; font-size: .76rem; color:#554e61; }
+.sim-courtyard { height: 40px; position: relative; isolation: isolate; }
+.sim-courtyard .sim-school { transform: scale(.56); transform-origin: 100% 100%; }
+.sim-video { min-height: 44px; padding: 7px 10px; display: flex; gap: 8px; align-items: center; background: linear-gradient(110deg,#383348,#5d516d); border-radius: 5px; color: white; font-size: .8rem; }
+.sim-video i { font-size: .72rem; background: #f2dade; color: #74303e; padding: 3px 7px; border-radius: 4px; font-style: normal; }
+.sim-picked-video { margin-bottom: 10px; }
+.sim-profile { display: block; font-size: .76rem; color: #4d3c7c; overflow-wrap: anywhere; }
+.sim-profile small { display: block; font-size: .74rem; }
+.sim-map { position: relative; height: 89px; background: repeating-linear-gradient(105deg,transparent 0 26px,#f9f5e3 26px 30px,transparent 30px 53px),repeating-linear-gradient(9deg,#d7dfc7 0 16px,#eaf0db 16px 22px,#c9d9c2 22px 40px); overflow: hidden; border-radius: 5px; isolation: isolate; }
+.sim-panel > .sim-map { margin-bottom: 10px; }
+.sim-road,.sim-crossroad { position: absolute; left: -10%; top: 42%; width: 120%; height: 9px; background: #fff6cf; border: 1px solid #d9c68e; transform: rotate(-11deg); }
+.sim-crossroad { transform: rotate(68deg); top: 44%; left: -24%; }
+.sim-road-name { position: absolute; left: 6%; bottom: 14%; font-size: .68rem; font-weight: 650; color: #405144; background: #f5f9edda; padding: 1px 3px; border-radius: 2px; }
+.sim-pin { position: absolute; left: 55%; top: 29%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #a94a50; box-shadow:0 1px 3px #5e46485c; }
+.sim-pin::after { content:''; position: absolute; width: 6px; height: 6px; background: #fff7e9; border-radius: 50%; left: 5px; top: 5px; }
+.sim-pin-label { position: absolute; left: 52%; top: 52%; background: #fff8e8; border-radius: 3px; padding: 0 3px; font-size: .7rem; color:#4d433f; }
+.sim-entry { display: grid; justify-items:center; align-content: start; gap: 6px; padding: 16px; background: linear-gradient(135deg,#f7f5fc,#f0edf7); }
+.sim-entry h3 { font-family: "Bricolage Grotesque",system-ui,sans-serif; margin: 0; font-size: 1.15rem; line-height: 1.35; color:var(--sim-ink); }
+.sim-entry > .sim-panel, .sim-account { width: min(100%, 350px); border: 1px solid var(--sim-line); border-radius: 10px; background:white; padding: 14px; }
+.sim-browser-symbol { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #715f9e; border-radius: 50%; position:relative; }
+.sim-browser-symbol i { position:absolute; width: 50%; height: 100%; border-radius:50%; border:1px solid #715f9e; }
+.sim-browser-symbol::after { content:''; position:absolute; width:100%; border-top:1px solid #715f9e; }
+.sim-account { display: grid; gap: 9px; justify-items: start; }
+.sim-account .sim-panel { padding: 0; border: 0; width:100%; }
+.sim-identity { font: 700 1.45rem/1 system-ui,sans-serif; color: #5d71a6; }
+.sim-account-field { width: 100%; display: grid; border: 1px solid #d5cfdf; border-radius: 5px; padding: 4px 8px; color: #474052; }
+.sim-account-field small { font-size: .73rem; color:#655b72; }
+.sim-account-field span { font-size: .85rem; }
+.sim-templates { align-self: start; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 14px; }
+.sim-template { border: 1px solid var(--sim-line); border-radius: 6px; background:white; overflow: hidden; text-align:center; }
+.sim-template span { display:block; padding:6px 2px; font-size: .77rem; }
+.sim-blank-tile b, .sim-template-art { display: grid; height: 44px; align-content:center; }
+.sim-blank-tile b { font-size:1.6rem; line-height:1; color:#7b62b2; }
+.sim-template-art { padding: 4px 7px; gap: 4px; background:#c9e9dd; }
+.sim-template-portfolio { background:#f2cfb2; }
+.sim-template-art i { width:80%; height:3px; background:#62827a; }
+.sim-template-portfolio i { background:#906d5e; }
+.sim-template-art i:first-child { width:50%; height:7px; }
+.sim-template-art i:last-child { width:65%; }
+@container (max-width: 500px) {
+  .sim-app-grid { grid-template-columns: minmax(0,1fr); }
+  .sim-app-grid > .sim-panel { border-left: 0; border-top: 1px solid var(--sim-line); }
+  .sim-sheet-wrap { padding: 9px; }
+  .sim-panel { padding: 10px 12px; }
+  .sim-banner { min-height: 80px; }
+  .sim-device-phone .sim-banner { min-height: 80px; }
+}
+@container (max-width: 310px) {
+  .sim-entry, .sim-templates { padding: 8px; }
+  .sim-toolbar-trail { display:none; }
+}
